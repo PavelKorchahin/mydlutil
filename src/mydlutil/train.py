@@ -109,7 +109,7 @@ def train(
         early_stopping_times: int = None,
         early_stopping_mode: Literal["max", "min"]='max',
         early_stopping_min_delta: float = 0.00,
-        evalute_out: Callable = lambda x: x
+        evaluate_out: Callable = lambda x: x
 ) -> tuple[plt.Axes, int, int]:
     """
     train model
@@ -133,7 +133,7 @@ def train(
               the second optimizer is used from epoch 10 to 14,
               and the third optimizer is used from epoch 15 to the end of training.
               The sequence must be an ascending order and start with 0,
-              and the length of the squence must be the same as the length of trainers.
+              and the length of the sequence must be the same as the length of trainers.
 
             - int: If specified by an int ``n``, it is equivalent to ``(0, n)``
               in which case there are two optimizers given by ``trainers`` .
@@ -157,7 +157,7 @@ def train(
         metrics (Sequence[str], optional):Names of overall metrics to evaluate on the test dataset.
             Default is ``('accuracy', 'miou')`` .
             The available metrics are as follows:
-            overall acccuracy: it can be got by the key ``'accuracy'`` / ``'oa'`` /  ``'OA'`` / ``'overall_accuracy'``;
+            overall accuracy: it can be got by the key ``'accuracy'`` / ``'oa'`` /  ``'OA'`` / ``'overall_accuracy'``;
             mean overall accuracy: it can be got by the key ``'moa'`` / ``'MOA'`` /``'mean_overall_accuracy'`` / ``'mean_accuracy'``;
             mean IoU: it can be got by the key ``'miou'`` / ``'MIoU'`` / ``'mean_iou'`` / ``'mean_IoU'``;
             frequency-weighted IoU: it can be got by the key ``'FWIoU'`` / ``'fwiou'``;
@@ -165,19 +165,19 @@ def train(
             weighted F1: it can be got by the key ``'Weighted_F1'`` / ``'Weighted_f1'`` / ``'weighted_f1'``;
         model_save (str | Path, optional): An absolute path or a relative path to ``config.RESULT_MODEL_DIR`` of a .pth file to save model.
             If not specified, the model will not be saved.
-        log_save (str | Path, optional): an absolue Path to save training logs.
+        log_save (str | Path, optional): an absolute Path to save training logs.
             If not specified, the logs will not be saved.
         log_prompt (str, optional): Prompt string to show before logs of each training process.
             It is used to record the hyperparameters of each training process in the logs file specified by ``log_save`` .
             Default is ``'logs'`` .
-        save_query (bool, optional): Whether to query whether to save model, log and loss curve if they are specified respeectively.
+        save_query (bool, optional): Whether to query whether to save model, log and loss curve if they are specified respectively.
 
             - ``False`` (default): Save model, log and loss curve directly if their paths are specified respectively, without querying and prompting.
 
             - ``True``: Query user whether to save model, log and loss curve if they are specified respectively.
               Only if one type ``'y'``, the model, log and loss curve will be saved.
         early_stopping_metric (str, optional): Metric name or ``'loss'`` to monitor during training when one needs to implement early stopping strategy.
-            If not specifed, the training will not stop until the number of epochs reaches the value of ``num_epochs``.
+            If not specified, the training will not stop until the number of epochs reaches the value of ``num_epochs``.
             Otherwise, the training will stop when the metric will not get any better within ``early_stopping_times`` consecutive epochs.
             This parameter must be in ``metrics`` or ``'loss'`` .
         early_stopping_times (int, optional): Number of times the ``early_stopping_metric`` has to get better before stopping the training, namrly patience.
@@ -193,7 +193,7 @@ def train(
             to consider whether the ``early_stopping_metric`` is getting better.
             Default is ``0.00`` .
 
-        evalute_out(Callable, optional): The function to process the output of ``net`` to ensure that its format meets the needs of the metric, when evaluating the model on the test set.
+        evaluate_out(Callable, optional): The function to process the output of ``net`` to ensure that its format meets the needs of the metric, when evaluating the model on the test set.
             See Also the attribute ``out`` in ``metric.ClassificationEvaluate`` for more information.
             Default is ``lambda x: x`` ,namely identity function.
     Returns:
@@ -277,7 +277,7 @@ def train(
                 test_iter=test_iter,
                 device=device,
                 mode='test',
-                out=evalute_out
+                out=evaluate_out
             ).get_metrics(metrics=metrics)
             torch.cuda.empty_cache()
             k = 1
@@ -337,8 +337,8 @@ def train(
         return_flag = False
         if save_query:
             try:
-                prmopt = input("Do you want to save? [y/n]").lower()
-                if prmopt != 'y':
+                prompt = input("Do you want to save? [y/n]").lower()
+                if prompt != 'y':
                     return_flag = True
             except KeyboardInterrupt:
                 return_flag = True

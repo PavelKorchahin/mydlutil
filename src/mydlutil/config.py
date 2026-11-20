@@ -6,7 +6,7 @@ ROOT = Path('D:/DefaultProject')  # The root path of the project
 DATASET_DIR = Path('D:/Dataset')  # The directory for datasets
 PRETRAINED_MODEL_DIR = Path('D:/Pretrained_model')  # The directory for pretrained models
 RESULT_MODEL_DIR = Path('D:/Result_model')  # The directory for result models, i.e .pth files
-NEED_ACCELERATE_SYSTEM = ('linux', 'unix')  # The system that training will be accelerated, defaultly, training will be accelerated in Linux and Unix system
+NEED_ACCELERATE_SYSTEM = ('linux', 'unix')  # The system that training will be accelerated, default, training will be accelerated in Linux and Unix system
 PATH = [ROOT, DATASET_DIR, PRETRAINED_MODEL_DIR, RESULT_MODEL_DIR] # All the path we need
 for path in PATH:
     path.mkdir(parents=True, exist_ok=True)
@@ -30,11 +30,11 @@ def get_local_path(path: str | Path) -> Path:
 
 def is_accelerate() -> bool:
     """
-    Check whether to be accelerated when trainning models.
-    Defaultly, training will be accelerated in Linux and Unix system.
+    Check whether to be accelerated when training models.
+    Default, training will be accelerated in Linux and Unix system.
     If accelerated, number of workers in dataloader will be added and ``torch.cuda.amp`` will be used when training.
     If one wants to train in other system, please add the name of system in the ``NEED_ACCELERATE_SYSTEM`` .
     Returns:
-        ``True`` if one needs to be accelerated when trainning models, otherwise ``False``
+        ``True`` if one needs to be accelerated when training models, otherwise ``False``
     """
     return SYSTEM.lower() in [sys.lower() for sys in NEED_ACCELERATE_SYSTEM]

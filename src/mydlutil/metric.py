@@ -4,7 +4,7 @@
 # The shape of the real label tensor is [batch size, ...] Compared with the output tensor,
 # the number of categories in this dimension is reduced, while the other dimensions are the same
 
-# The classfication evaluation metrics include:
+# The classification evaluation metrics include:
 # confusion matrix, accuracy, precision, recall, F1 score, miou, fwmiou, roc curve, auc, etc.
 
 # The model evaluation metrics include:
@@ -33,9 +33,9 @@ class ClassificationEvaluate:
     The metrics for a classification model.
     Args:
         net (nn.Module): The network to be evaluated.
-        test_iter (DataLoader[GenericDataset]): The dataloader of the dataset the model ``net`` based on which must be an obeject of ``torch.utils.data.Dataset`` .
+        test_iter (DataLoader[GenericDataset]): The dataloader of the dataset the model ``net`` based on which must be an object of ``torch.utils.data.Dataset`` .
         num_class (int): The number of classes.
-        class_label (list[str], optinal): The labels of the classes.
+        class_label (list[str], optional): The labels of the classes.
             If not specified, the attribute will be obtained from the attribute of ``test_iter.dataset``,
             in which case ``test_iter.dataset`` must be an object of ``GenericDataset``.
             See ``DatasetConfig.class_label`` for more information.
@@ -45,8 +45,8 @@ class ClassificationEvaluate:
         device (str): The device to use.
             Default is ``'cuda:0'``.
         roc_curve (bool): Whether to calculate the ROC curve.
-            It's easy to be out of memory when caculating a ROC curve when the test data is large.
-            One can sepecfy param ``batch_per_roc_sample_point`` to reduce the computational quantity and memory usage.
+            It's easy to be out of memory when calculating a ROC curve when the test data is large.
+            One can specify param ``batch_per_roc_sample_point`` to reduce the computational quantity and memory usage.
             Default is False.
         batch_per_roc_sample_point (int): The number of batches used to calculate a single point on the roc curve.
             The larger the test data, the larger this parameter should be specified to avoid out of memory.
@@ -409,7 +409,7 @@ class ClassificationEvaluate:
         """
         Get the accuracy specified by ``mode``.
         Args:
-            mode ('overall' | 'mean' | int, optional): The kind of accurary.
+            mode ('overall' | 'mean' | int, optional): The kind of accuracy.
 
                 - ``'overall'`` (default): Get overall accuracy, namely number of correct predictions / total number.
 
@@ -537,7 +537,7 @@ class ClassificationEvaluate:
         """
         Get the AUC(area under the ROC curve) score of class k.
         Args:
-            k (int): The class number to be nalyzed.
+            k (int): The class number to be analyzed.
         Returns:
             The AUC(area under the ROC curve)  score of class k.
         """
@@ -597,7 +597,7 @@ class ClassificationEvaluate:
             }
             return overall
         else:
-            accurary = round(self.accuracy(k), digits)
+            accuracy = round(self.accuracy(k), digits)
             precision = round(self.precision(k), digits)
             npv = round(self.npv(k), digits)
             recall = round(self.recall(k), digits)
@@ -607,7 +607,7 @@ class ClassificationEvaluate:
             iou = round(self.iou(k), digits)
             f1 = round(self._f1_kclass(k), digits)
             kclass = {
-                'accuracy': accurary,
+                'accuracy': accuracy,
                 'precision': precision,
                 'npv': npv,
                 'recall': recall, 'sensitivity': recall, 'TPR': recall, 'tpr': recall,
@@ -627,7 +627,7 @@ class ClassificationEvaluate:
             k (int | None, optional): The class number to be analyzed.
                    - None (default): Get all overall metrics,
                      which include metrics as follows:
-                     overall acccuracy: it can be got by the key ``'accuracy'`` / ``'oa'`` /  ``'OA'`` / ``'overall_accuracy'``;
+                     overall accuracy: it can be got by the key ``'accuracy'`` / ``'oa'`` /  ``'OA'`` / ``'overall_accuracy'``;
                      mean overall accuracy: it can be got by the key ``'moa'`` / ``'MOA'`` /``'mean_overall_accuracy'`` / ``'mean_accuracy'``;
                      mean IoU: it can be got by the key ``'miou'`` / ``'MIoU'`` / ``'mean_iou'`` / ``'mean_IoU'``;
                      frequency-weighted IoU: it can be got by the key ``'FWIoU'`` / ``'fwiou'``;
@@ -676,7 +676,7 @@ class ShowEvaluateResult:
             If not specified, param ``evaluate`` must be specified.
         evaluate (ClassificationEvaluate, optional): A object of ``ClassificationEvaluate`` which needs showing.
             If not specified, param ``net``, ``test_iter`` and ``num_class`` all must be specified.
-            If specified, other parameters must keep teir ddefault values and not be allowed to specify .
+            If specified, other parameters must keep their default values and not be allowed to specify .
         class_label (list[str], optional): The label of each class.
             It must not be specified when param ``evaluate`` is specified.
             See ``ClassificationEvaluate.class_label`` for details.
@@ -816,7 +816,7 @@ class ShowEvaluateResult:
                 The specified metrics, namely the element in the list must be included as follows:
 
                 - If ``k`` is ``None``, only metrics in the following can be specified, which only strings enclosed in quotes can be elements of the list
-                  overall acccuracy: it can be specified by  ``'accuracy'`` / ``'oa'`` /  ``'OA'`` / ``'overall_accuracy'``;
+                  overall accuracy: it can be specified by  ``'accuracy'`` / ``'oa'`` /  ``'OA'`` / ``'overall_accuracy'``;
                   mean overall accuracy: it can be specified by  ``'moa'`` / ``'MOA'`` /``'mean_overall_accuracy'`` / ``'mean_accuracy'``;
                   mean IoU: it can be specified by  ``'miou'`` / ``'MIoU'`` / ``'mean_iou'`` / ``'mean_IoU'``;
                   frequency-weighted IoU: it can be specified by  ``'FWIoU'`` / ``'fwiou'``;
@@ -896,7 +896,7 @@ class ShowEvaluateResult:
             metric_all (list[str], optional): The overall metrics to be shown when one element in the ``klist`` is ``None``.
                 only metrics in the following can be specified, which only strings enclosed in quotes can be elements of metric_k list.
                 If not specified, all the following metrics will be shown.
-                overall acccuracy: it can be specified by  ``'accuracy'`` / ``'oa'`` /  ``'OA'`` / ``'overall_accuracy'``;
+                overall accuracy: it can be specified by  ``'accuracy'`` / ``'oa'`` /  ``'OA'`` / ``'overall_accuracy'``;
                 mean overall accuracy: it can be specified by  ``'moa'`` / ``'MOA'`` /``'mean_overall_accuracy'`` / ``'mean_accuracy'``;
                 mean IoU: it can be specified by  ``'miou'`` / ``'MIoU'`` / ``'mean_iou'`` / ``'mean_IoU'``;
                 frequency-weighted IoU: it can be specified by  ``'FWIoU'`` / ``'fwiou'``;
@@ -1001,7 +1001,7 @@ class EvaluateModules:
             self,
             target_layers: list[nn.Module] | nn.Module,
             test_dset: GenericDataset,
-            effient_threshold: float = 0.2,
+            efficient_threshold: float = 0.2,
             ax: plt.Axes = None
     ) -> tuple[plt.Axes | list[plt.Axes], float | list[float]]:
         """
@@ -1013,7 +1013,7 @@ class EvaluateModules:
                 which  each layer in the list should correspond to each network.
             test_dset (GenericDataset): The dataset used for testing.
                 It must be an instance of ``GenericDataset`` or its subclass.
-            effient_threshold (float, optional): The threshold for determining whether a pixel is considered efficient.
+            efficient_threshold (float, optional): The threshold for determining whether a pixel is considered efficient.
                 Default is 0.2.
             ax (plt.Axes, optional): The axes to plot the heatmap.
                 If not provided, a new axes will be created.
@@ -1021,7 +1021,7 @@ class EvaluateModules:
         Returns:
             - A tuple(``ax`` , ``energy_density`` ) if the attribute ``nets`` of the class instance contains only one network
               where ``ax`` is an instance of ``plt.Axes``  containing the heatmap of the effective receptive field of the layer specified by ``target_layer``
-              and ``energy_density`` is a float roundes to three decimal places representing the percentage of efficient pixels in the effective receptive field.
+              and ``energy_density`` is a float rounds to three decimal places representing the percentage of efficient pixels in the effective receptive field.
             - A tuple(axes, energy_densities) if the attribute ``nets`` of the class instance contains more than one network,
               where ``axes`` is a list of instances of ``plt.Axes`` containing the heatmaps of the effective receptive field of each network,
               and ``energy_densities`` is a list of floats rounded to three decimal places
@@ -1067,7 +1067,7 @@ class EvaluateModules:
                 grad = torch.nn.functional.interpolate(
                     grad.unsqueeze(0),
                     size=input_size,
-                    mode="bilinea",
+                    mode="bilinear",
                     align_corners=False
                 )
                 erf += grad
@@ -1084,7 +1084,7 @@ class EvaluateModules:
                 sns.heatmap(erf, cmap='coolwarm', ax=ax)
             ax.set_title("Effective Receptive Field")
             ax.axis("off")
-            mask = erf > effient_threshold
+            mask = erf > efficient_threshold
             axes.append(ax)
             energy_densities.append(int(np.sum(erf[mask])) / np.sum(mask))
         return (axes if len(axes) > 1 else axes[0],
@@ -1115,7 +1115,7 @@ class EvaluateModules:
             monitors (str | list[str]): A single metric name or a list of metric names to be monitored.
 
                 - If param ``k`` is None, only metrics in the following can be specified:
-                  overall acccuracy: it can be specified by  ``'accuracy'`` / ``'oa'`` /  ``'OA'`` / ``'overall_accuracy'``;
+                  overall accuracy: it can be specified by  ``'accuracy'`` / ``'oa'`` /  ``'OA'`` / ``'overall_accuracy'``;
                   mean overall accuracy: it can be specified by  ``'moa'`` / ``'MOA'`` /``'mean_overall_accuracy'`` / ``'mean_accuracy'``;
                   mean IoU: it can be specified by  ``'miou'`` / ``'MIoU'`` / ``'mean_iou'`` / ``'mean_IoU'``;
                   frequency-weighted IoU: it can be specified by  ``'FWIoU'`` / ``'fwiou'``;

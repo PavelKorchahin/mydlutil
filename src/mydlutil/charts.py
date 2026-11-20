@@ -22,15 +22,15 @@ def plot_in_one_chart(
         y (Sequence | Sequence[Sequence]): The y-axis data.
             It can be a sequence or a sequence of sequences.
 
-            - a sequece : the squence of y value corresponding to x.
-              in this case, the length of the squence should be the same as the length of ``x``.
+            - a sequence : the sequence of y value corresponding to x.
+              in this case, the length of the sequence should be the same as the length of ``x``.
 
-            - a sequence of sequences : the squence of y sequences,
-              each of which is a squence of y value corresponding to x that represents a line.
-              In this case, the length of each squence should be the same as the length of ``x``.
+            - a sequence of sequences : the sequence of y sequences,
+              each of which is a sequence of y value corresponding to x that represents a line.
+              In this case, the length of each sequence should be the same as the length of ``x``.
 
         *line_name: The name of each line.
-            It can be a list of strings, or strs in the form of postional parameters, namely ``line1,line2,line3...``.
+            It can be a list of strings, or strs in the form of positional parameters, namely ``line1,line2,line3...``.
             Whatever the format of line names, the number of names should be equal to the number of lines
             (namely the number of sequence given by ``y`` ).
             and the titles should be matched to lines in order.
@@ -56,7 +56,7 @@ def plot_in_one_chart(
 
         save(str | pathlib.Path, optional): The path of file to save the chart.
             If not specified, the chart will not be saved.
-        show(bool, optional): Whether to show the chart when calling the fuction.
+        show(bool, optional): Whether to show the chart when calling the function.
             Default is ``True`` .
         ax (plt.Axes, optional): The axis to draw on.
             If not specified, a new ax object will be created

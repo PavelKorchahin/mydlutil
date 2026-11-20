@@ -32,7 +32,7 @@ def download_pretrained_model(
         Download pretrained model by ``download_func`` online.
         Args:
             handles (str, list[str]): The list of handles of pretrained models or one pretrained model handle.
-                each handle should be meet the specifications of the download fuction given by param ``download_func``
+                each handle should be meet the specifications of the download function given by param ``download_func``
 
                 - str: the handle of one pretrained model to be downloaded, which is equal to [handles].
 
@@ -47,14 +47,14 @@ def download_pretrained_model(
                   In this case, ``handles`` must be a str.
 
                 - list[str]: The list of names of pretrained models to be downloaded.
-                  In this case the length of ``names`` should be the same as the length of ``handles`` , namly the number of pretrained models to be downloaded.
+                  In this case the length of ``names`` should be the same as the length of ``handles`` , namely the number of pretrained models to be downloaded.
                   each name and each handle in ``names`` and ``handles`` must be corresponding one by one.
 
             download_func(Callable[[str, str], None], optional): The function used to download pretrained models.
                 It should be a download function that takes two parameters named handle and out_dir
                 where handle is the pretrained model handle and out_dir is the path str of directory that the model will be downloaded to.
-                Same goes for that, the path of diectory can be an absolute path or a path relative to the root directory of the pretrained model, i.e. ``config.PRETRAINED_MODEL_DIR``
-                the form of ``handle`` must meet the specifications of the download fuction
+                Same goes for that, the path of directory can be an absolute path or a path relative to the root directory of the pretrained model, i.e. ``config.PRETRAINED_MODEL_DIR``
+                the form of ``handle`` must meet the specifications of the download function
                 Default is ``download_pretrained_model_func_by_huggingface`` in the module ``_function`` ,
                 which downloads pretrained model from huggingface, namely ``https://huggingface.co/`` .
                 One can visit ``https://hf-mirror.com/`` that the mirror site of huggingface If he/she is in China.
@@ -90,11 +90,11 @@ def generate_pretrained_model(
         model_cls (Type[ ``nn.Module`` ]): The class of the pretrained model.
             It must be a subclass of ``nn.Module`` , and its pretrained parameters will be loaded by ``load_func`` .
         load_func (Callable[[str | ``pathlib.Path`` , Type[ ``nn.Module`` ]], ``nn.Module`` ], optional): The function used to load pretrained parameters of the model.
-            It should be a load function that takes two postional parameters named model_dir and model_cls and var-keyword parameter kwargs
+            It should be a load function that takes two positional parameters named model_dir and model_cls and var-keyword parameter kwargs
             where model_dir is the directory of pretrained model , model_cls is the class of pretrained model
             and var-keyword parameter kwargs is other parameters when pretrained parameters loaded.
             Default is ``load_pretrained_model_func_by_huggingface`` in the module ``_function``
-            where  pretrained parameters is loaded by the statament ``model_cls.from_pretrained(model_dir, **kwargs)``
+            where  pretrained parameters is loaded by the statement ``model_cls.from_pretrained(model_dir, **kwargs)``
             that is a standard way of loading pretrained parameters of a model in the ``transformers`` , a library designed to work with ``huggingface`` .
             The module function also offer load function ``load_local_model_by_state_dict``
             which can be used to load pretrained parameters from a .pth file(saved by ``torch.save`` )
@@ -120,8 +120,8 @@ def generate_pretrained_model(
     download_func = download_func if download_func is not None else fn.download_pretrained_model_func_by_huggingface
     if not model_dir.exists() or not any(model_dir.iterdir()):
         is_download = input('file does not exist in the path, please noted the configuration of the model '
-                            'espacially about data path maybe wrong, '
-                            'Do you need to download it, make sure that the pretraibed is not exisit '
+                            'especially about data path maybe wrong, '
+                            'Do you need to download it, make sure that the pretrained is not exist '
                             'instead of wrong  configuration before you decide to download (y/n) ')
 
         if is_download.lower() == 'y':
@@ -147,13 +147,13 @@ def load_pretrained_model(
         **kwargs
 ) -> nn.Module:
     """
-    Load pretrained model by ``model_cinfig.MODEL_CONFIG``
+    Load pretrained model by ``model_config.MODEL_CONFIG``
     Args:
-        name (str): the name of pretrained model that is the key of ``model_cinfig.MODEL_CONFIG`` .
-        version (str): the version of pretrained model that is the key in the dict which is the value items in the dict ``model_cinfig.MODEL_CONFIG`` .
+        name (str): the name of pretrained model that is the key of ``model_config.MODEL_CONFIG`` .
+        version (str): the version of pretrained model that is the key in the dict which is the value items in the dict ``model_config.MODEL_CONFIG`` .
         **kwargs: Other parameters needed by load function
             It is not recommended to pass other parameters to kwargs
-            All the parameters needed should be listed in the dict ``model_cinfig.MODEL_CONFIG`` completely.
+            All the parameters needed should be listed in the dict ``model_config.MODEL_CONFIG`` completely.
 
     Returns:
         An object of ``nn.Module``  loaded.

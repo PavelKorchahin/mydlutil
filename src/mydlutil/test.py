@@ -124,7 +124,7 @@ def printf(file: str | Path, content: str | list[str], mode: str = 'a+') -> None
     Args:
         file (str | pathlib.Path): Path of the file to write.
         content (str | list[str]): The content to be written.
-            If specified by a sequence of strs, each str in the squence will be as a line in the file.
+            If specified by a sequence of strs, each str in the sequence will be as a line in the file.
         mode (str): The mode of opening the file.
             Default is 'a+'.
 

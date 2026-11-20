@@ -19,7 +19,7 @@ def get_dataset_path(path) -> Path:
     abspath = DATASET_DIR / path if not path.is_absolute() else path
     return abspath.resolve()
 
-# a dict of dataset configuration whose key is dataset name and value is a dict containing cofiguration parameters ruled in ``load_data.DatasetConfig``
+# a dict of dataset configuration whose key is dataset name and value is a dict containing configuration parameters ruled in ``load_data.DatasetConfig``
 # Use ``original_size`` instead of ``target_size`` here, which represents the initial value of the image size.
 # see ``load_data.DatasetConfig`` for more details
 DATASET_CONFIG = {
@@ -34,21 +34,21 @@ DATASET_CONFIG = {
         'pixelwise': True,
         'class_label': ('wall', 'building', 'sky', 'floo', 'tree', 'ceiling', 'road', 'bed ',
                         'windowpane', 'grass', 'cabinet', 'sidewalk', 'person', 'earth', 'doo', 'table', 'mountain',
-                        'plant', 'curtain', 'chai', 'ca', 'wate', 'painting', 'sofa', 'shelf', 'house', 'sea',
-                        'mirro', 'rug', 'field', 'armchai', 'seat', 'fence', 'desk', 'rock', 'wardrobe', 'lamp',
+                        'plant', 'curtain', 'chai', 'ca', 'water', 'painting', 'sofa', 'shelf', 'house', 'sea',
+                        'mirro', 'rug', 'field', 'armchair', 'seat', 'fence', 'desk', 'rock', 'wardrobe', 'lamp',
                         'bathtub', 'railing', 'cushion', 'base', 'box', 'column', 'signboard', 'chest of drawers',
-                        'counte', 'sand', 'sink', 'skyscrape', 'fireplace', 'refrigerato', 'grandstand', 'path',
+                        'counter', 'sand', 'sink', 'skyscraper', 'fireplace', 'refrigerator', 'grandstand', 'path',
                         'stairs', 'runway', 'case', 'pool table', 'pillow', 'screen doo', 'stairway', 'rive',
-                        'bridge', 'bookcase', 'blind', 'coffee table', 'toilet', 'flowe', 'book', 'hill', 'bench',
+                        'bridge', 'bookcase', 'blind', 'coffee table', 'toilet', 'flower', 'book', 'hill', 'bench',
                         'countertop', 'stove', 'palm', 'kitchen island', 'compute', 'swivel chai', 'boat', 'ba',
-                        'arcade machine', 'hovel', 'bus', 'towel', 'light', 'truck', 'towe', 'chandelie', 'awning',
+                        'arcade machine', 'hovel', 'bus', 'towel', 'light', 'truck', 'tower', 'chandelier', 'awning',
                         'streetlight', 'booth', 'television receive', 'airplane', 'dirt track', 'apparel', 'pole',
-                        'land', 'banniste', 'escalato', 'ottoman', 'bottle', 'buffet', 'poste', 'stage', 'van',
-                        'ship', 'fountain', 'conveyer belt', 'canopy', 'washe', 'plaything', 'swimming pool', 'stool',
+                        'land', 'bannister', 'escalator', 'ottoman', 'bottle', 'buffet', 'poster', 'stage', 'van',
+                        'ship', 'fountain', 'conveyer belt', 'canopy', 'washer', 'plaything', 'swimming pool', 'stool',
                         'barrel', 'basket', 'waterfall', 'tent', 'bag', 'minibike', 'cradle', 'oven', 'ball', 'food',
-                        'step', 'tank', 'trade name', 'microwave', 'pot', 'animal', 'bicycle', 'lake', 'dishwashe',
+                        'step', 'tank', 'trade name', 'microwave', 'pot', 'animal', 'bicycle', 'lake', 'dishwasher',
                         'screen', 'blanket', 'sculpture', 'hood', 'sconce', 'vase', 'traffic light', 'tray', 'ashcan',
-                        'fan', 'pie', 'crt screen', 'plate', 'monito', 'bulletin board', 'showe', 'radiato',
+                        'fan', 'pie', 'crt screen', 'plate', 'monito', 'bulletin board', 'shower', 'radiator',
                         'glass', 'clock', 'flag'),
         'channels': 3,
         'download': 'shubhjyot/ade20k',
@@ -122,8 +122,8 @@ DATASET_CONFIG = {
         'original_size': 500,
         'pixelwise': True,
         'class_label': ['background', 'aeroplane', 'bicycle', 'bird', 'boat', 'bottle', 'bus', 'ca', 'cat', 'chai',
-                        'cow', 'diningtable', 'dog', 'horse', 'motorbike', 'person', 'pottedplant', 'sheep', 'sofa',
-                        'train', 'tvmonito'],
+                        'cow', 'dining_table', 'dog', 'horse', 'motorbike', 'person', 'potted_plant', 'sheep', 'sofa',
+                        'train', 'tv_monitor'],
         'handle': 'zhichengwen/voc2012',
         'download_func': kagglehub.datasets.dataset_download
     },

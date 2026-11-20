@@ -1,4 +1,4 @@
-# one should definite functions in this module if needed
+# one should definit functions in this module if needed
 
 import os
 os.environ['HF_ENDPOINT'] = 'https://hf-mirror.com'
@@ -54,7 +54,7 @@ def map_pixel(config):
             except ValueError:
                 raise ValueError(
                     f'{class_id} is not in {config.class_label} , maybe you should offer class_label correctly.')
-            if config.class_label[class_id] in {'void', 'ignore', 'unlabeld'}:
+            if config.class_label[class_id] in {'void', 'ignore', 'unlabeled'}:
                 class_id = 255
             _.update({class_tup: class_id})
     config.label_to_idx = _

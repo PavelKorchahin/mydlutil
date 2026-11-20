@@ -35,11 +35,11 @@ def img_show(
     Display a list of images, with each row containing as many images as possible.
     Args:
          imgs (Sequence[torch.Tensor | numpy.ndarray | PIL.Image.Image] | torch.Tensor | PIL.Image.Image | numpy.ndarray): A image or a list of images to be displayed.
-            Each can be instance(s) of ``torch.Tensor`` , ``numpy.ndarray`` or ``PIL.Image.Image`` .
-            If a image given by a instance of ``torch.Tensor`` , the shape of the tensor should be ``[channels, height, width]``.
-            If a image given by a instance of ``numpy.ndarray`` , the shape of the array should be ``[height, width, channels]``.
+            Each can be (an) instance (s) of ``torch.Tensor`` , ``numpy.ndarray`` or ``PIL.Image.Image`` .
+            If an image given by an instance of ``torch.Tensor`` , the shape of the tensor should be ``[channels, height, width]``.
+            If an image given by an instance of ``numpy.ndarray`` , the shape of the array should be ``[height, width, channels]``.
          *titles: titles for each image.
-            It can be a list or a tuple of strings or dicts, or strs/dict in the form of postional parameters, namely ``title1,title2,title3...``.
+            It can be a list or a tuple of strings or dicts, or strs/dict in the form of positional parameters, namely ``title1,title2,title3...``.
             where ``title_i`` is a str or a dict with key ``title``.
             If a title is given by a dict, the dict should contain the key ``title`` and other keyword arguments
             which can be passed to function that set text properties of the title.
@@ -48,7 +48,7 @@ def img_show(
             Whatever the format of titles, the number of titles should be equal to the number of ``imgs`` and the titles should be matched to ``imgs`` in order.
          save (str | pathlib.Path, optional): The path where the figure should be saved.
             If not specified, the figure will not be saved.
-         show (bool, optional): Whether to display the figure when calling the fuction.
+         show (bool, optional): Whether to display the figure when calling the function.
             Default is ``True`` .
         row (int, optional): The number of rows of images to be displayed.
             The number of columns will be automatically calculated if specified.
@@ -127,7 +127,7 @@ def open_img(
 
             - ``True`` (default) : the image will be converted to a tensor with shape ``[channels, height, width]`` .
 
-            - ``False`` : the image will be converted to a numpy array with shape ``[height, widyh, channels]`` .
+            - ``False`` : the image will be converted to a numpy array with shape ``[height, width, channels]`` .
 
         is_tiff (bool, optional): Whether the image is a tiff file.
 

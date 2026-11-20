@@ -24,7 +24,7 @@ class DatasetConfig:
     """
     Define the dataset configuration.
     The dataset can be unlabeled or labeled.
-    an instance include all imformation about a specified dataset.
+    an instance include all information about a specified dataset.
 
     Notes:
         - all the path mentioned here can be an absolute path or a path relative to the root directory of the dataset, i.e. ``config.DATASET_DIR``
@@ -75,12 +75,12 @@ class DatasetConfig:
               In the case, one must specify param ``open_label``  by offering the function that transforms the object in this list to any one of
               ``PIL.Image.Image`` / ``numpy.ndarray`` / ``torch.Tensor`` objects
 
-            - a callable object that converts each feature path to its corresponding label (if it's simple lable) or label file path (if it's pixelwised lable),
+            - a callable object that converts each feature path to its corresponding label (if it's simple label) or label file path (if it's pixelwised label),
               or converts each feature itself to its corresponding label.
-              It can be useful when the paths are similar between features and their correspongding labels,
-              or when converting feature to their correspongding labels just needs a simple function.
+              It can be useful when the paths are similar between features and their corresponding labels,
+              or when converting feature to their corresponding labels just needs a simple function.
 
-            .. note::
+            . note::
                 one need ensure the given labels match up the corresponding features given by param ``get_data`` one by one correctly.
                 If param ``get_data`` is given by paths ( either specify them directly by a list or specify the directory where they're), they will be sorted by alphabetically.
                 If param ``get_data`` is given by the list of any objects representing the feature, they will keep their order.
@@ -105,14 +105,14 @@ class DatasetConfig:
               In the case, param ``get_label`` must be specified by paths (either specify them directly by a list or specify the directory where they're)
 
             - a callable object mapping str to bool to pick out the paths of feature files that makes the callable object return True.
-              It only works if param ``get_lable`` must be specified by paths (either specify them directly by a list or specify the directory where they're)
+              It only works if param ``get_label`` must be specified by paths (either specify them directly by a list or specify the directory where they're)
 
-        target_suffixes (str | Sequence[str], optional): The suffixe(s) of feature files or label files.
+        target_suffixes (str | Sequence[str], optional): The suffix(es) of feature files or label files.
             It can be a str or a sequence of str.
             Default is ``('.jpg', '.jpeg', '.png')``
-            It works only if param ``get_data`` or param ``get_lable`` are specified by the directory,
+            It works only if param ``get_data`` or param ``get_label`` are specified by the directory,
             in the case, one don't have to just pick out the suffixes he/she wants by specifying param ``data_pattern`` or param ``label_pattern`` by a function
-            unless he/she have other requrements for the name of their paths.
+            unless he/she have other requirements for the name of their paths.
 
         label_to_idx(dict, optional): A dict mapping the names of classes to their corresponding class number.
             It can be any of the following key-value pair formats, the key-value pairs must bijections (i.e. one-to-one) in either case:
@@ -120,18 +120,18 @@ class DatasetConfig:
             - (str, int) or (int, str): str is the name of class, int is corresponding class number.
 
             - (str, tuple | list) or (tuple, str): it is used when the label images need to map each pixel to its corresponding class name.
-              tuple(list is allowed if it is a value) is the channels of a pixel in the label images, str is the name of coresponding class,
+              tuple(list is allowed if it is a value) is the channels of a pixel in the label images, str is the name of corresponding class,
               in this case, the class number is the index of class name given by str in param ``class_label`` .
               It works only for preprocessing, that is to say,
               It works only when param ``preprocess`` is ``True`` ,
-              and param ``preprocess_func`` is ``_function.map_index`` which is a function resposible for the preprocessing to map each pixel to its corresponding class number.
+              and param ``preprocess_func`` is ``_function.map_index`` which is a function responsible for the preprocessing to map each pixel to its corresponding class number.
               See function ``_function.map_index`` for more details.
 
             - (int, tuple | list) or (tuple, int): it is used when the label images need to map each pixel to its corresponding class number.
               tuple(list is allowed if it is a value) is the channels of a pixel in the label images, int is its corresponding class number.
               It works only for preprocessing, that is to say,
               It works only when param ``preprocess`` is ``True`` ,
-              and param ``preprocess_func`` is ``_function.map_index`` which is a function resposible for the preprocessing to map each pixel to its corresponding class number.
+              and param ``preprocess_func`` is ``_function.map_index`` which is a function responsible for the preprocessing to map each pixel to its corresponding class number.
               See function ``_function.map_index`` for more details.
 
 
@@ -139,11 +139,11 @@ class DatasetConfig:
             It can be a sequence of str.
             Default is ``None`` .
 
-            .. note::
-                class number must start from 0 and be contigeous.
+            . note::
+                class number must start from 0 and be contiguous.
 
         num_class (int, optional): The number of data classes.
-            If not specifiee, it means the dataset has no classes, or it can be obtained by the length of param ``class_label``  or param `` label_to_idx``
+            If not specifier, it means the dataset has no classes, or it can be obtained by the length of param ``class_label``  or param `` label_to_idx``
 
         mode ('train' | 'test' | 'img', optional): The mode of the dataset
             It's allowed to specify the following three values:
@@ -159,19 +159,19 @@ class DatasetConfig:
 
         target_size (tuple[int, int] | int, optional): The size of the features and labels(if label is pixelwised) by resizing.
             It can be a binary tuple of int or an int
-            If not specfied, it means the size of the features and labels(if label is pixelwised) will not resize and keep their original size.
-            In the default case,  if each orginal feature (label) have different sizes, it might go wrong when loading data into batches by function ``load_data``
+            If not specified, it means the size of the features and labels(if label is pixelwised) will not resize and keep their original size.
+            In the default case,  if each original feature (label) have different sizes, it might go wrong when loading data into batches by function ``load_data``
              (i.e. wrap them into a ``torch.utils.data.DataLoader`` object).
 
             - tuple: specify the height and width of the features and labels(if label is pixelwised) by (height, width).
 
             - int: it is equivalent to specifying the height and width by (int, int).
 
-            .. note::
+            . note::
                 The ways of resizing see the param ``resize_mode`` for more details.
 
         dset_size (int, optional): The number of items fetched in the dataset.
-            If not specfied or larger than the number of all items, it will fetch all items specfied by param ``get_data`` and ``get_label`` in the dataset.
+            If not specified or larger than the number of all items, it will fetch all items specified by param ``get_data`` and ``get_label`` in the dataset.
 
         open_data (Callable, optional): The ways to open feature files or transform features specified by param ``get_data`` .
             It can be a callable object that transforms the files or objects specified by param ``get_data``
@@ -229,7 +229,7 @@ class DatasetConfig:
             Default is ``(0.229, 0.224, 0.225)`` that is the standard deviation values of ImageNet.
 
         transform (Callable, optional): A list of callable objects or tuples composed of that type used for data augmentation.
-            It can be a list whose element can be a callable objects or a binary tuble whose elements are both callable objects.
+            It can be a list whose element can be a callable objects or a binary tuple whose elements are both callable objects.
             If not specified, keep original data without any data augmentation.
 
             - If an element in the list is a callable object: the callable object will map the original feature into augmented feature
@@ -239,13 +239,13 @@ class DatasetConfig:
               while the second will map the original label into augmented label.
               It's often used for pixelwised label.
               One don't worry that The randomness of data augmentation can result in the data and labels not matching up after augmentation
-              If two objects in the binary tuple are instansces of the same class in ``torchvision.transforms`` because of their random seed is fixed to their same index
+              If two objects in the binary tuple are instances of the same class in ``torchvision.transforms`` because of their random seed is fixed to their same index
 
-            .. note::
+            . note::
                - If the transform is specified, augmented data will not include the original data anymore.
                  If one wants to keep the original data include in augmented data, he/she should add an element ``torch.nn.Identity()`` or
                  ( ``torch.nn.Identity()`` , ``torch.nn.Identity()`` ) in the list.
-               - The number of items fetched in the dataset after augmention will be ``N`` * ``dset_size`` where ``N`` is the length of the transform list.
+               - The number of items fetched in the dataset after augmentation will be ``N`` * ``dset_size`` where ``N`` is the length of the transform list.
                - The test dataset whose param ``mode`` is ``'test'`` will not perform any data augmentation even if the transform is specified.
 
         channels (list | int, optional): The number of channels in each feature.
@@ -253,7 +253,7 @@ class DatasetConfig:
             It can be a list of ints or an int
             If not specified, the number of channels in each feature will not be changed.
 
-            - list of ints: specify the indexs of channels in each feature , where the indexs start from 0.
+            - list of ints: specify the indexes of channels in each feature , where the indexes start from 0.
               If an int denoted as ``n`` in the list is larger than the number of channels denoted as ``ch`` in a  feature ,
               it will be viewed as ``n % ch`` .
 
@@ -263,43 +263,43 @@ class DatasetConfig:
             A sequence of strs specifying each class name where the index of name in this sequence is viewed as its corresponding class number.
             If not specified:
 
-            - If param ``get_label`` is None, it means that the data is unlabeled. this parameter won't work(even if it'sspecified).
+            - If param ``get_label`` is None, it means that the data is unlabeled. this parameter won't work(even if specified).
 
-            - If data is labeled and the param ``label_to_idx`` is specified, the class_label will be set according to mapping relathionship specified by param ``label_to_idx`` .
+            - If data is labeled and the param ``label_to_idx`` is specified, the class_label will be set according to mapping relationship specified by param ``label_to_idx`` .
               In this case class_label can be a list of strs or ints.
-              It is usually a list of strs other than the format of items in the ``label_to_idx`` dict is ``(tuble, int)`` or ``(int, tuble)`` , in which case it is a list of int
+              It is usually a list of strs other than the format of items in the ``label_to_idx`` dict is ``(tuple, int)`` or ``(int, tuple)`` , in which case it is a list of int
 
             - If data is labeled and only the param ``num_class`` is specified, the class_label will be the list ``[0, ..., num_class - 1]``
 
         label_dims (int, optional): The dimension of the simple label.
             If param ``pixelwise`` is True, default is ``3`` ; else default is ``0`` .
-            If the dimension of the label converted by param ``open_label`` is less than tjis value,
+            If the dimension of the label converted by param ``open_label`` is less than this value,
             the label will keep inserting dimensions at the position 0 until its dimension is equal to this value.
-            note the dimension of the label is not including the batch size demension
+            note the dimension of the label is not including the batch size dimension
 
         get_index (Callable, optional): A callable object responsible for final processing of features and labels before they're returned in iterations
             It should be a callable object that takes two parameters named res and config as input and returns a data format that one desired to iterate through
-            where res is a tuble with which is (feature, label) or (feature, ) depending on whether the data is labeled or not and
+            where res is a tuple with which is (feature, label) or (feature, ) depending on whether the data is labeled or not and
             config is the DatasetConfig instance of dataset being loaded.
-            It's very useful and flexibe for one to do some other processing on the data before they are iterated through.
+            It's very useful and flexible for one to do some other processing on the data before they are iterated through.
             If not specified, the default is ``default_get_index`` ,
             which will map the pixel value above param ``num_class`` in a pixelwised label to ``255`` if param ``pixelwise`` is True and data is labeled.
-            The definiton of `` default_get_index`` see the module ``_function`` for more details.
+            The definition of `` default_get_index`` see the module ``_function`` for more details.
 
         handle (str, optional): the dataset handle
             It is used to download dataset from this handle by param ``download_func``
             When the data source given by param ``get_data`` and ``get_label`` has no data
             In this case, one need to type ``y`` to download it.
-            It should be meet the specifications of the download fuction given by param ``download_func``
+            It should be meet the specifications of the download function given by param ``download_func``
             If not specified, ``FileNotFoundError`` will be raised when no data found in data source.
-            It's a record about the imformation about dataset source when migrating data
+            It's a record about the information about dataset source when migrating data
 
 
         download_func (Callable[[str, str], None], optional): A function responsible for downloading the dataset from online platforms.
             It should be a download function that takes two parameters named handle and out_dir
             where handle is the dataset handle and out_dir is the path str of directory that dataset will be downloaded to.
-            Same goes for that, the path of diectory can be an absolute path or a path relative to the root directory of the dataset, i.e. ``config.DATASET_DIR``
-            the form of param ``handle`` must meet the specifications of the download fuction
+            Same goes for that, the path of directory can be an absolute path or a path relative to the root directory of the dataset, i.e. ``config.DATASET_DIR``
+            the form of param ``handle`` must meet the specifications of the download function
             Default is function ``download_dataset_func_by_kaggle`` in the module ``_function`` ,
             which will download the dataset from Kaggle, namely ``https://www.kaggle.com`` ,
             that is to say, the form of param ``handle`` must meet the specifications of ``kagglehub.dataset_download``
@@ -311,14 +311,14 @@ class DatasetConfig:
             Default is False.
             If one need the data file itself to be preprocessed and persisted through I/O operations,
             he/she should specify the preprocessing function by param ``preprocess_func`` and set this parameter to ``True``
-            .. warning:
+            . warning:
                 Since it involves I/O operations, one must be extra careful with preprocessing.
                 It's best to back up the raw data before one start preprocessing to prevent data loss.
                 Preprocessing must only be done when one loads data by this library at the first time.
                 once preprocessed, one should set this parameter to ``False`` so that the I/O operations won't be repeated when loading the same data again.
 
-        preprocess_func (Callabel, optional): The function to preprocess the data.
-            It is a function to prepocess the data that takes one parameter named config
+        preprocess_func (Callable, optional): The function to preprocess the data.
+            It is a function to preprocess the data that takes one parameter named config
             where config is the DatasetConfig instance of dataset being loaded.
             Preprocessing refers to the need to directly modify the original data files through I/O operations, so that these raw data files meet the training specifications.
             If there's no such need for persistence, one shouldn't implement other processing steps by preprocessing function,
@@ -326,7 +326,7 @@ class DatasetConfig:
             The function ``map_index`` in the function in the module ``_function`` is an example of preprocessing function offered in this library.
             It's used for mapping each pixel to its corresponding class number with param ``label_to_idx`` which is a dict with tuples.
             See function ``_function.map_index`` for more details.
-            .. warning:
+            . warning:
                 Since it involves I/O operations, one must be extra careful with preprocessing.
                 It's best to back up the raw data before one start preprocessing to prevent data loss.
                 Preprocessing must only be done when one loads data by this library at the first time.
@@ -706,7 +706,7 @@ class ImageDataset(GenericDataset):
     Process data files and convert them to the dataset according to the dataset config.
     If no data found, it will prompt to download the dataset if ``DatasetConfig.handle`` is specified validly.
     It is a subclass of ``GenericDataset``
-    See param ``get_data`` / ``get_lable`` / ``data_pattern`` / ``lable_pattern`` / ``handle`` / ``download_func`` in the class ``DatasetConfig`` for details.
+    See param ``get_data`` / ``get_label`` / ``data_pattern`` / ``label_pattern`` / ``handle`` / ``download_func`` in the class ``DatasetConfig`` for details.
     """
     train_data = None
     test_data = None
@@ -746,8 +746,8 @@ class ImageDataset(GenericDataset):
 
             if len(get_data) == 0:
                 if handle:
-                    is_download = input('file does not exist in the path, please noted its configuration espacially about data path maybe wrong, '
-                                        'Do you need to download it, make sure that the dataset is not exisit '
+                    is_download = input('file does not exist in the path, please noted its configuration especially about data path maybe wrong, '
+                                        'Do you need to download it, make sure that the dataset is not exist '
                                         'instead of wrong  configuration before you decide to download (y/n) ')
                     if is_download.lower() == 'y':
                         download_dataset(handles=handle, names=name, download_func=download_func)
@@ -947,7 +947,7 @@ class ZipDataset(Dataset):
         return min(self.dsets, key=ZipDataset._get_dset_size).dset_size
 
 
-def generate_datadset(
+def generate_dataset(
         name,
         get_train_data=None,
         get_test_data=None,
@@ -1006,7 +1006,7 @@ def generate_datadset(
             - one can use param ``train_pattern`` to specify param ``train_data_pattern`` and ``train_label_pattern`` simultaneously if they are the same
 
             - one can use param ``test_pattern`` to specify param ``test_data_pattern`` and ``test_label_pattern`` simultaneously if they are the same
-            .. note::
+            . note::
                 One shouldn't specify parameters that refer to the same meaning at the same time.
                 For example, one can't specify param ``get_train_data`` and ``get_data`` at the same time.
     Returns:
@@ -1058,8 +1058,8 @@ def data_show(
 ) -> plt.Figure:
     """
     Show the data in specified range.
-    If the data is unlabled or get only features, it will only show features.
-    If the data is simplely labeled, it will show features titled their corresponding labels.
+    If the data is unlabeled or get only features, it will only show features.
+    If the data is simply labeled, it will show features titled their corresponding labels.
     If the data is pixelwise labeled, it will show features and their corresponding labels alternately.
     Args:
         data (GenericDataset): The dataset object to be shown.
@@ -1067,10 +1067,10 @@ def data_show(
             Default is 0.
         num (int, optional): The number of samples to be shown.
             Default is 10.
-        vmin (int, optional): The minimum value of the data to be shown.It is used to adjust the display range of the data, especially when the pixelwised lable shows.
-            If not specified, it will be shown defaultly.
-        vmax (int, optional): The maximum value of the data to be shown.It is used to adjust the display range of the data, especially when the pixelwised lable shows.
-            If not specified, it will be shown defaultly.
+        vmin (int, optional): The minimum value of the data to be shown.It is used to adjust the display range of the data, especially when the pixelwised label shows.
+            If not specified, it will be shown default.
+        vmax (int, optional): The maximum value of the data to be shown.It is used to adjust the display range of the data, especially when the pixelwised label shows.
+            If not specified, it will be shown default.
     Returns:
         the ``matplotlib.pyplot.Figure`` object.
     """
@@ -1115,7 +1115,7 @@ def download_dataset(
               In this case, ``handles`` must be a str.
 
             - list[str]: The list of names of datasets to be downloaded.
-              In this case the length of ``names`` should be the same as the length of ``handles`` , namly the number of datasets to be downloaded.
+              In this case the length of ``names`` should be the same as the length of ``handles`` , namely the number of datasets to be downloaded.
               each name and each handle in ``names`` and ``handles`` must be corresponding one by one.
 
         download_func(Callable[[str|list[str], str|list[str]], None], optional): The function used to download datasets.
@@ -1137,37 +1137,37 @@ def download_dataset(
         download_func(handle=handle, out_dir=out_dir)
 
 
-def get_dataset(nameorconfig: str | dict | DatasetConfig, **kwargs) -> Type[GenericDataset]:
+def get_dataset(name_or_config: str | dict | DatasetConfig, **kwargs) -> Type[GenericDataset]:
     """
-    Get a dataset class that is a subclass of ``GenericDatast`` according to the given name or configuration.
+    Get a dataset class that is a subclass of ``GenericDataset`` according to the given name or configuration.
     Args:
-        nameorconfig (str | dict | DatasetConfig): the configuration about a dataset.
+        name_or_config (str | dict | DatasetConfig): the configuration about a dataset.
             It can be a str, a dict, or a DatasetConfig object of the configuration about a dataset.
 
-            - str: A key of the dict ``data_config.DATASET_CONFIG`` where the configuration about a dataset specfied.
+            - str: A key of the dict ``data_config.DATASET_CONFIG`` where the configuration about a dataset specified.
 
-            - dict: A dict stored configuration imformation about the dataset just like the value (is a dict) of the dict ``data_config.DATASET_CONFIG``
-              The dict is the key-value pair format for parameters in the function ``generate_datadset`` and class ``DatasetConfig``
+            - dict: A dict stored configuration information about the dataset just like the value (is a dict) of the dict ``data_config.DATASET_CONFIG``
+              The dict is the key-value pair format for parameters in the function ``generate_dataset`` and class ``DatasetConfig``
 
             - DatasetConfig: a DatasetConfig object of the configuration about a dataset.
               In this case, it can only generate a dataset class in only one mode of ( ``'train'`` , ``'test'`` , ``'img'`` ).
 
-        **kwargs: The other arguments passed to the function ``generate_datadset`` to generate a class of dataset.
+        **kwargs: The other arguments passed to the function ``generate_dataset`` to generate a class of dataset.
     Returns:
         A dataset class.
-        See the function ``generate_datadset`` for more details.
+        See the function ``generate_dataset`` for more details.
     """
-    if isinstance(nameorconfig, str):
-        nameorconfig = nameorconfig.lower()
-        config = DATASET_CONFIG.get(nameorconfig, None)
-    elif isinstance(nameorconfig, DatasetConfig):
-        config = nameorconfig.__dict__
+    if isinstance(name_or_config, str):
+        name_or_config = name_or_config.lower()
+        config = DATASET_CONFIG.get(name_or_config, None)
+    elif isinstance(name_or_config, DatasetConfig):
+        config = name_or_config.__dict__
         if config is None:
-            raise ValueError(f'dataset {nameorconfig} not exist, please download the dataset and configure it.or please offer a dict of a dataset configuration')
+            raise ValueError(f'dataset {name_or_config} not exist, please download the dataset and configure it.or please offer a dict of a dataset configuration')
     else:
-        config = nameorconfig
+        config = name_or_config
     config.update(**kwargs)
-    return generate_datadset(**config)
+    return generate_dataset(**config)
 
 
 def load_data(
@@ -1190,15 +1190,15 @@ def load_data(
         dataset (str | dict | DatasetConfig | Type[GenericDataset]): a dataset class or the configuration about a dataset.
             It can be a str, a dict, or a DatasetConfig object of the configuration about a dataset.
 
-            - str: A key of the dict ``data_config.DATASET_CONFIG`` where the configuration about a dataset specfied.
+            - str: A key of the dict ``data_config.DATASET_CONFIG`` where the configuration about a dataset specified.
 
-            - dict: A dict stored configuration imformation about the dataset just like the value (is a dict) of the dict ``data_config.DATASET_CONFIG``
-              The dict is the key-value pair format for parameters in the function ``generate_datadset`` and class ``DatasetConfig``
+            - dict: A dict stored configuration information about the dataset just like the value (is a dict) of the dict ``data_config.DATASET_CONFIG``
+              The dict is the key-value pair format for parameters in the function ``generate_dataset`` and class ``DatasetConfig``
 
             - DatasetConfig: a DatasetConfig object of the configuration about a dataset.
-              In this case, it can only generate a dataset class that is a subclass of ``GenericDatast``  in only one mode of ( ``'train'`` , ``'test'`` , ``'img'`` ).
+              In this case, it can only generate a dataset class that is a subclass of ``GenericDataset``  in only one mode of ( ``'train'`` , ``'test'`` , ``'img'`` ).
 
-            - Type(GenericDataset): a dataset class that is a subclass of ``GenericDatast`` .
+            - Type(GenericDataset): a dataset class that is a subclass of ``GenericDataset`` .
 
         batch_size (int) : The batch size.
             Default is 10.
@@ -1215,7 +1215,7 @@ def load_data(
         train_map (Callable) : a callable object for processing training data, which can let you do the final processing on the training dataset.
             It should be a callable object which takes an instance of ``GenericDataset`` as input
             and returns an instance of ``torch.utils.data.Dataset`` for processed training data.
-            Defaulta is a function named ``identity`` that return x if the input is x, see  ``_function.identity`` for more details
+            Default is a function named ``identity`` that return x if the input is x, see  ``_function.identity`` for more details
         test_map (Callable) : a callable object for processing testing data, which can let you do the final processing on the testing dataset.
             It should be a callable object which takes an instance of ``GenericDataset`` as input
             and returns an instance of ``torch.utils.data.Dataset`` for processed testing data.
@@ -1238,7 +1238,7 @@ def load_data(
 
     Returns: The loaded dataset.
         - If ``only_get_dataloader`` is ``False`` and ``only_get_dataset`` is ``False`` (default), return ( ``Dset`` , ( ``train_iter`` , ``test_iter`` ))
-          where ``Dset`` is a dataset class that is a subclass of ``GenericDatast``
+          where ``Dset`` is a dataset class that is a subclass of ``GenericDataset``
           ``train_iter`` is an instance of ``torch.utils.data.DataLoader`` for training data
           and ``test_iter`` is an instance of ``torch.utils.data.DataLoader`` for testing data.
 
@@ -1246,7 +1246,7 @@ def load_data(
           where ``train_iter`` is an instance of ``torch.utils.data.DataLoader`` for training data
           and ``test_iter`` is an instance of ``torch.utils.data.DataLoader`` for testing data.
 
-        - If ``only_get_dataset`` is ``True`` , return a dataset class that is a subclass of ``GenericDatast`` .
+        - If ``only_get_dataset`` is ``True`` , return a dataset class that is a subclass of ``GenericDataset`` .
 
     """
     if isinstance(dataset, (str, dict, DatasetConfig)):
