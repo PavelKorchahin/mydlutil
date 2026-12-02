@@ -121,7 +121,7 @@ DATASET_CONFIG = {
         'num_class': 21,
         'original_size': 500,
         'pixelwise': True,
-        'class_label': ['background', 'aeroplane', 'bicycle', 'bird', 'boat', 'bottle', 'bus', 'ca', 'cat', 'chai',
+        'class_label': ['background', 'aeroplane', 'bicycle', 'bird', 'boat', 'bottle', 'bus', 'car', 'cat', 'chai',
                         'cow', 'dining_table', 'dog', 'horse', 'motorbike', 'person', 'potted_plant', 'sheep', 'sofa',
                         'train', 'tv_monitor'],
         'handle': 'zhichengwen/voc2012',
